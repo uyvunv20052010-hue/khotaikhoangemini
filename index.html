@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhoGemini — Tài Khoản Google Gemini Pro & Plus Chính Chủ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Notice Bar -->
+  <div class="top-notice" id="topNotice">
+    <div class="top-notice-inner">
+      <span class="top-notice-pill">MỚI</span>
+      <span>Gói <strong>Google Gemini Pro &amp; Plus chính chủ 12 tháng (BH24H)</strong> — Nhận đơn Order &amp; nâng cấp không cần mật khẩu</span>
+      <button class="btn btn-sm" style="background:#ffffff22;color:#fff;padding:3px 10px" onclick="document.getElementById('topNotice').remove()">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Header (2-row layout inspired by khotaikhoan.net) -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <a href="#top" class="brand" onclick="scrollToSection('top')">
+          <span class="brand-mark">✦</span>
+          <span>
+            KhoGemini
+            <span class="brand-sub">Tài khoản AI chính chủ giá tốt</span>
+          </span>
+        </a>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="Tìm Gemini Pro, Gemini Plus, Veo 3..." />
+        </div>
+
+        <div class="header-actions">
+          <a class="btn btn-outline hide-mobile" id="zaloHeaderLink" href="https://zalo.me/0865890208" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
+          <button class="btn btn-outline hide-mobile" onclick="openLookupModal()">🔎 Tra cứu đơn hàng</button>
+          <a class="btn btn-soft btn-sm" href="./admin.html" title="Khu vực quản trị riêng">Quản trị</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-nav">
+      <div class="container nav-inner">
+        <div class="nav-links">
+          <button class="nav-link active" onclick="scrollToSection('products')">Sản phẩm Order</button>
+          <button class="nav-link" onclick="filterByKeyword('pro')">Gemini Pro</button>
+          <button class="nav-link" onclick="filterByKeyword('plus')">Gemini Plus</button>
+          <button class="nav-link" onclick="scrollToSection('how-it-works')">Hướng dẫn mua</button>
+          <button class="nav-link" onclick="openLookupModal()">Tra cứu đơn</button>
+        </div>
+        <div class="nav-right">
+          <button class="nav-link" id="accountBtn" onclick="openAccountModal()">👤 Đăng nhập</button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff" onclick="openCartModal()">
+            🛒 Giỏ hàng <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Bento Grid -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card hero-main">
+          <div>
+            <span class="hero-eyebrow">⚡ Nhận đơn Order · Nâng cấp chính chủ 12 tháng</span>
+            <h1 class="hero-title">Google Gemini Pro &amp; Plus<br/>Giá tốt, không cần mật khẩu</h1>
+            <p class="hero-desc">Truy cập Gemini Advanced, tạo video với Veo 3 AI và tích hợp Gmail/Docs/Drive. Đặt đơn không cần tạo tài khoản, thanh toán VietQR TPBank tiện lợi.</p>
+          </div>
+          <div class="hero-cta-row">
+            <button class="btn btn-lg" style="background:#fff;color:#0f172a" onclick="scrollToSection('products')">Xem gói Order</button>
+            <button class="btn btn-lg" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28)" onclick="openLookupModal()">Tra cứu đơn hàng</button>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-mini pro" onclick="openProductBySlug('tai-khoan-google-gemini-pro-chinh-chu-12-thang')">
+            <div>
+              <div style="font-size:12px;opacity:.85;font-weight:700">GÓI NỔI BẬT · ORDER</div>
+              <div style="font-size:19px;font-weight:800;margin:2px 0">Gemini Pro + Veo 3</div>
+              <div style="font-size:13px;opacity:.9">Chính chủ 12 tháng · BH24H</div>
+            </div>
+            <div style="text-align:right">
+              <div class="num" style="font-size:21px;font-weight:800">372.000₫</div>
+              <div class="num" style="font-size:12px;opacity:.75;text-decoration:line-through">450.000₫</div>
+            </div>
+          </div>
+
+          <div class="hero-mini plus" onclick="openProductBySlug('tai-khoan-google-gemini-plus-chinh-chu-12-thang')">
+            <div>
+              <div style="font-size:12px;opacity:.85;font-weight:700">TIẾT KIỆM · ORDER</div>
+              <div style="font-size:19px;font-weight:800;margin:2px 0">Gemini Plus 12 Tháng</div>
+              <div style="font-size:13px;opacity:.9">Học tập &amp; công việc · BH24H</div>
+            </div>
+            <div style="text-align:right">
+              <div class="num" style="font-size:21px;font-weight:800">163.000₫</div>
+              <div class="num" style="font-size:12px;opacity:.75;text-decoration:line-through">220.000₫</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid (Order style matching Image 2) -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Sản phẩm Google Gemini (Đặt Order)</h2>
+            <p class="section-sub">Chọn gói phù hợp — khách chưa tạo tài khoản vẫn xem, đặt đơn và tra cứu đơn đầy đủ.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-primary" data-filter="all" onclick="setFilter('all', this)">Tất cả</button>
+            <button class="btn btn-sm btn-outline" data-filter="pro" onclick="setFilter('pro', this)">Gemini Pro</button>
+            <button class="btn btn-sm btn-outline" data-filter="plus" onclick="setFilter('plus', this)">Gemini Plus</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid">
+          <div style="padding:32px;color:#64748b">Đang tải sản phẩm...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Onboarding -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Ba bước đặt đơn &amp; nhận gói</h2>
+            <p class="section-sub">Quy trình đơn giản, minh bạch, hỗ trợ nhanh qua Zalo trong khung giờ 08:00 – 22:00.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <strong>Chọn gói Order &amp; nhập Email</strong>
+            <p style="margin:6px 0 0;font-size:13.5px;color:#64748b">Chọn Gemini Pro hoặc Gemini Plus, nhập email nhận thông tin (không cần mật khẩu Google).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <strong>Quét mã VietQR TPBank</strong>
+            <p style="margin:6px 0 0;font-size:13.5px;color:#64748b">Chuyển khoản đúng số tiền &amp; nội dung mã đơn tới TPBank <strong>0305 2606 999</strong> (NGUYEN VAN UY VU).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <strong>Kích hoạt &amp; Tra cứu đơn</strong>
+            <p style="margin:6px 0 0;font-size:13.5px;color:#64748b">Admin xác nhận chuyển khoản và nâng cấp trong 5–30 phút. Tra cứu mọi lúc bằng mã đơn + email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Stats -->
+    <section class="section">
+      <div class="container">
+        <div class="stats-banner">
+          <div><div class="stat-val">500+</div><div class="stat-lbl">Đơn Gemini đã xử lý</div></div>
+          <div><div class="stat-val">4.9/5</div><div class="stat-lbl">Điểm đánh giá</div></div>
+          <div><div class="stat-val">BH24H</div><div class="stat-lbl">Bảo hành 1 đổi 1</div></div>
+          <div><div class="stat-val">5–30p</div><div class="stat-lbl">Thời gian nâng cấp</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff;margin-bottom:8px">
+            <span class="brand-mark">✦</span>
+            <span>KhoGemini</span>
+          </div>
+          <p style="margin:0;color:#94a3b8;max-width:340px">Cung cấp gói nâng cấp Google Gemini Pro &amp; Plus chính chủ giá tốt. Thanh toán an toàn qua VietQR TPBank. Key và dữ liệu nội bộ được bảo vệ trên database.</p>
+        </div>
+        <div>
+          <h4>Hỗ trợ khách hàng</h4>
+          <a href="#products" onclick="openLookupModal();return false;">Tra cứu đơn hàng</a>
+          <a href="#how-it-works">Hướng dẫn mua hàng</a>
+          <a href="#products">Chính sách BH24H (1 đổi 1)</a>
+        </div>
+        <div>
+          <h4>Liên hệ &amp; Tài khoản</h4>
+          <a href="https://zalo.me/0865890208" target="_blank" rel="noopener">Zalo hỗ trợ 08:00 – 22:00</a>
+          <a href="#" onclick="openAccountModal();return false;">Tài khoản khách hàng</a>
+          <a href="./admin.html">Trang quản trị Admin</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 KhoGemini — Hệ thống đặt đơn tự động</span>
+        <span>TPBank · NGUYEN VAN UY VU · 0305 2606 999</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="float-support" href="https://zalo.me/0865890208" target="_blank" rel="noopener">💬 Chat Zalo</a>
+
+  <nav class="mobile-bar">
+    <button onclick="scrollToSection('top')"><span>🏠</span><span>Trang chủ</span></button>
+    <button onclick="scrollToSection('products')"><span>✨</span><span>Sản phẩm</span></button>
+    <button onclick="openLookupModal()"><span>🔎</span><span>Đơn hàng</span></button>
+    <button onclick="openCartModal()"><span>🛒</span><span>Giỏ hàng</span></button>
+  </nav>
+
+  <!-- Product Detail & Order Modal -->
+  <div id="productModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'productModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="pmTitle">Chi tiết sản phẩm</h3>
+        <button class="close-btn" onclick="closeModal('productModal')">×</button>
+      </div>
+      <div class="modal-body" id="pmBody"></div>
+    </div>
+  </div>
+
+  <!-- Payment VietQR Modal -->
+  <div id="paymentModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'paymentModal')">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 class="modal-title">Thanh toán VietQR TPBank</h3>
+        <button class="close-btn" onclick="closeModal('paymentModal')">×</button>
+      </div>
+      <div class="modal-body" id="paymentBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'cartModal')">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 class="modal-title">Giỏ hàng của bạn</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+      </div>
+      <div class="modal-body" id="cartBody"></div>
+    </div>
+  </div>
+
+  <!-- Order Lookup Modal -->
+  <div id="lookupModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'lookupModal')">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 class="modal-title">Tra cứu đơn hàng (Không cần tài khoản)</h3>
+        <button class="close-btn" onclick="closeModal('lookupModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleLookup(event)">
+          <div class="field">
+            <label>Mã đơn hàng</label>
+            <input class="input" id="lookupCode" placeholder="Ví dụ: GM8K2P9Q" required />
+          </div>
+          <div class="field">
+            <label>Email đặt hàng</label>
+            <input class="input" id="lookupEmail" type="email" placeholder="you@gmail.com" required />
+          </div>
+          <button class="btn btn-primary" style="width:100%" type="submit">Tra cứu ngay</button>
+        </form>
+        <div id="lookupResult" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Account Modal (completely separate from Admin) -->
+  <div id="accountModal" class="modal-backdrop hidden" onclick="backdropClose(event, 'accountModal')">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 class="modal-title" id="accountModalTitle">Tài khoản khách hàng</h3>
+        <button class="close-btn" onclick="closeModal('accountModal')">×</button>
+      </div>
+      <div class="modal-body" id="accountBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Trị Admin — KhoGemini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .admin-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    .admin-topbar {
+      background: #0f172a; color: #fff; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .admin-tabs {
+      display: flex; gap: 6px; padding: 12px 0; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+    }
+    .kpi-lbl { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      margin-bottom: 18px;
+    }
+    .login-wrap {
+      min-height: 100vh; display: grid; place-items: center; padding: 16px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    }
+    .login-card {
+      width: 100%; max-width: 420px; background: #fff; border-radius: 18px; padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .secret-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <span class="brand-mark">✦</span>
+        <div>
+          <strong style="font-size:18px;display:block">KhoGemini Admin</strong>
+          <span style="font-size:12px;color:#64748b">Khu vực quản trị riêng biệt</span>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#64748b;margin:0 0 18px">Đăng nhập được xác thực phía server qua Supabase Edge Function &amp; bcrypt hash trong database.</p>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="field">
+          <label>Tên đăng nhập</label>
+          <input class="input" id="adminUser" autocomplete="username" placeholder="Nhập username admin" required />
+        </div>
+        <div class="field">
+          <label>Mật khẩu</label>
+          <input class="input" id="adminPass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required />
+        </div>
+        <button class="btn btn-primary btn-lg" style="width:100%" type="submit" id="loginBtn">Đăng nhập quản trị</button>
+      </form>
+      <div id="loginError" style="color:#dc2626;font-size:13px;margin-top:10px"></div>
+      <div style="margin-top:16px;text-align:center">
+        <a href="./index.html" style="font-size:13px;color:#1e5eff;font-weight:600">← Quay lại trang cửa hàng</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="dashboardView" class="admin-shell hidden">
+    <header class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="brand-mark" style="width:32px;height:32px;font-size:15px">✦</span>
+        <strong>KhoGemini Admin</strong>
+        <span id="adminWho" style="font-size:12.5px;color:#94a3b8"></span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn btn-sm" style="background:#ffffff1a;color:#fff" href="./index.html">↗ Xem cửa hàng</a>
+        <button class="btn btn-sm btn-danger" onclick="handleAdminLogout()">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:12px;padding-bottom:40px;flex:1">
+      <div class="admin-tabs">
+        <button class="btn btn-sm btn-primary" data-tab="overview" onclick="switchTab('overview')">📊 Tổng quan (Lời / Lỗ)</button>
+        <button class="btn btn-sm btn-outline" data-tab="orders" onclick="switchTab('orders')">🧾 Đơn hàng</button>
+        <button class="btn btn-sm btn-outline" data-tab="customers" onclick="switchTab('customers')">👥 Khách hàng</button>
+        <button class="btn btn-sm btn-outline" data-tab="payments" onclick="switchTab('payments')">🏦 Lịch sử chuyển khoản</button>
+        <button class="btn btn-sm btn-outline" data-tab="secrets" onclick="switchTab('secrets')">🔐 Giá nhập &amp; Key ẩn</button>
+      </div>
+
+      <div id="tabContent"></div>
+    </main>
+  </div>
+
+  <!-- Update Order Modal -->
+  <div id="orderEditModal" class="modal-backdrop hidden" onclick="if(event.target.id==='orderEditModal')this.classList.add('hidden')">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 class="modal-title" id="oemTitle">Cập nhật đơn hàng</h3>
+        <button class="close-btn" onclick="document.getElementById('orderEditModal').classList.add('hidden')">×</button>
+      </div>
+      <div class="modal-body" id="oemBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
