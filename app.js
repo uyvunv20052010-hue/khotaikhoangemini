@@ -121,16 +121,9 @@
         const disc = calcDiscount(p);
         return `
         <article class="order-card" onclick="openProductById('${p.id}')">
-          <div class="order-thumb theme-pro">
+          <div class="thumb-wrap">
             ${disc ? `<span class="discount-badge">${esc(disc)}</span>` : ""}
-            <div class="thumb-header">Google Gemini + VEO 3</div>
-            <div class="thumb-chips">
-              <span class="thumb-chip">✦ Gemini Pro</span>
-              <span class="thumb-chip">VEO 3</span>
-              <span class="thumb-chip">12 Tháng</span>
-            </div>
-            <div style="text-align:center;font-size:11px;opacity:.72">${esc(p.warranty_label)}</div>
-            <span class="thumb-offer-seal">LIMITED<br/>ORDER<br/>OFFER</span>
+            <img class="pimg" src="./gemini-pro.jpg" width="738" height="414" alt="Google AI Pro (Gemini): Gemini Pro, Veo, NotebookLM, 5TB Cloud" />
           </div>
 
           <div class="order-card-body">
@@ -207,16 +200,7 @@
     document.getElementById("pmBody").innerHTML = `
       <div class="detail-grid">
         <div>
-          <div class="order-thumb theme-pro" style="margin-bottom:14px">
-            <span class="discount-badge">${esc(calcDiscount(p))}</span>
-            <div class="thumb-header">Google Gemini + VEO 3</div>
-            <div class="thumb-chips">
-              <span class="thumb-chip">✦ ${esc(p.account_type)}</span>
-              <span class="thumb-chip">🛒 Order</span>
-              <span class="thumb-chip">${esc(p.duration_label)}</span>
-            </div>
-            <div style="text-align:center;font-size:11px;opacity:.75">${esc(p.warranty_label)}</div>
-          </div>
+          <div class="thumb-wrap" style="margin-bottom:14px"><img class="pimg" src="./gemini-pro.jpg" width="738" height="414" alt="Google AI Pro (Gemini): Gemini Pro, Veo, NotebookLM, 5TB Cloud" /></div>
 
           <h3 style="margin:0 0 6px;font-size:18px">${esc(p.name)}</h3>
           <div style="font-size:13px;color:#64748b;margin-bottom:12px">
@@ -660,7 +644,7 @@
 
   function updateAccountBtn() {
     const btn = document.getElementById("accountBtn");
-    btn.textContent = currentSession?.user ? `👤 ${currentSession.user.user_metadata?.username || currentSession.user.email.split("@")[0]}` : "👤 Đăng nhập";
+    btn.textContent = currentSession?.user ? `${currentSession.user.user_metadata?.username || currentSession.user.email.split("@")[0]}` : "Đăng nhập";
   }
 
   async function init() {

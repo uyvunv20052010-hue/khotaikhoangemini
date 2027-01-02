@@ -813,3 +813,46 @@ button, input, select, textarea { font-family: inherit; }
   .header-actions .hide-mobile { display: none; }
   .mobile-bar { display: grid; }
 }
+
+/* ===== Giao diện v3 ===== */
+:root{--bg:#f4f6fc;--text:#0b1437;--text-muted:#4b5675;--primary:#2447e8;--primary-hover:#1a34b8;--primary-soft:#eaefff;--border:#dde3f3;--radius:18px;--navy:#070d2b}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.55}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{min-height:44px;transition:transform .18s,background-color .18s,box-shadow .18s}
+.btn-sm{min-height:36px}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid #7c9bff;outline-offset:2px}
+.header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);color:var(--text)}
+.header .bar{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.header .brand{color:var(--text)}
+.menu{display:flex;gap:4px}
+.menu button,.menu a{border:0;background:none;font:600 14px/1 inherit;color:var(--text-muted);padding:12px;border-radius:10px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.menu button:hover,.menu a:hover{background:var(--primary-soft);color:var(--primary)}
+.header .search-wrap{flex:1;min-width:140px}
+.header .search-icon{color:var(--text-muted)}
+.tools{display:flex;gap:8px;align-items:center}
+.hero{background:radial-gradient(900px 420px at 80% 0,#1d3bb8 0,transparent 70%),var(--navy);padding:40px 0;margin:0}
+.hero-main{background:none;box-shadow:none;border:0;color:#fff;padding-left:0}
+.hero-title{font-size:clamp(28px,4vw,46px);line-height:1.18;letter-spacing:-.02em}
+.hero-side{display:flex;align-items:center}
+.hero-banner{display:block;width:100%;padding:0;border:1px solid #2b3f8f;border-radius:20px;overflow:hidden;background:#0d1747;color:#fff;cursor:pointer;font:inherit;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.hero-banner>span{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 18px}
+.hero-banner s{opacity:.6;font-size:13px}
+.pimg{display:block;width:100%;height:auto;aspect-ratio:738/414;object-fit:cover}
+.thumb-wrap{position:relative;border-radius:14px;overflow:hidden}
+.thumb-wrap .discount-badge{position:absolute;top:10px;left:10px;z-index:1}
+.product-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.order-card,.step-card{border-radius:var(--radius);transition:transform .2s,box-shadow .2s}
+.order-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.section{scroll-margin-top:80px}
+.mobile-bar .ic{display:block;margin:0 auto 2px}
+@media (max-width:980px){.header .bar{flex-wrap:wrap;gap:10px}.menu{order:4;width:100%;overflow-x:auto}.header .search-wrap{order:3;flex-basis:100%}.tools{margin-left:auto}.hero-main{padding:0}}
+@media (max-width:640px){.menu,.tools{display:none}}
+/* Admin: menu dọc bên trái */
+@media (min-width:900px){
+#dashboardView main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start;max-width:1400px}
+#dashboardView .admin-tabs{flex-direction:column;position:sticky;top:16px;border:1px solid var(--border);background:#fff;border-radius:16px;padding:12px;margin:0}
+#dashboardView .admin-tabs .btn{justify-content:flex-start;text-align:left;border-color:transparent}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.mobile-bar{grid-template-columns:repeat(5,1fr)}

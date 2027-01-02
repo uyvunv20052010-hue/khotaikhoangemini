@@ -6,7 +6,7 @@
   <title>KhoGemini — Tài Khoản Google Gemini Pro Chính Chủ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -21,43 +21,18 @@
 
   <!-- Header (2-row layout inspired by khotaikhoan.net) -->
   <header class="header">
-    <div class="container">
-      <div class="header-top">
-        <a href="#top" class="brand" onclick="scrollToSection('top')">
-          <span class="brand-mark">✦</span>
-          <span>
-            KhoGemini
-            <span class="brand-sub">Tài khoản AI chính chủ giá tốt</span>
-          </span>
-        </a>
-
-        <div class="search-wrap">
-          <span class="search-icon">🔍</span>
-          <input id="searchInput" class="search-input" type="search" placeholder="Tìm Gemini Pro, Veo 3..." />
-        </div>
-
-        <div class="header-actions">
-          <a class="btn btn-outline hide-mobile" id="zaloHeaderLink" href="https://zalo.me/0865890208" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
-          <button class="btn btn-outline hide-mobile" onclick="openLookupModal()">🔎 Tra cứu đơn hàng</button>
-          <a class="btn btn-soft btn-sm" href="./admin.html" title="Khu vực quản trị riêng">Quản trị</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="header-nav">
-      <div class="container nav-inner">
-        <div class="nav-links">
-          <button class="nav-link active" onclick="scrollToSection('products')">Sản phẩm Order</button>
-          <button class="nav-link" onclick="filterByKeyword('pro')">Gemini Pro</button>
-          <button class="nav-link" onclick="scrollToSection('how-it-works')">Hướng dẫn mua</button>
-          <button class="nav-link" onclick="openLookupModal()">Tra cứu đơn</button>
-        </div>
-        <div class="nav-right">
-          <button class="nav-link" id="accountBtn" onclick="openAccountModal()">👤 Đăng nhập</button>
-          <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff" onclick="openCartModal()">
-            🛒 Giỏ hàng <span class="cart-badge" id="cartCount">0</span>
-          </button>
-        </div>
+    <div class="container bar">
+      <a href="#top" class="brand" onclick="scrollToSection('top')"><span class="brand-mark">✦</span><span>KhoGemini</span></a>
+      <nav class="menu" aria-label="Menu chính">
+        <button onclick="scrollToSection('products')">Sản phẩm</button>
+        <button onclick="scrollToSection('how-it-works')">Hướng dẫn mua</button>
+        <button onclick="openLookupModal()">Tra cứu đơn</button>
+        <a id="zaloHeaderLink" href="https://zalo.me/0865890208" target="_blank" rel="noopener">Hỗ trợ</a>
+      </nav>
+      <div class="search-wrap"><span class="search-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></span><input id="searchInput" class="search-input" type="search" aria-label="Tìm sản phẩm" placeholder="Tìm sản phẩm..." /></div>
+      <div class="tools">
+        <button class="btn btn-outline" id="accountBtn" onclick="openAccountModal()">Đăng nhập</button>
+        <button class="btn btn-primary" onclick="openCartModal()" aria-label="Giỏ hàng"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span class="cart-badge" id="cartCount">0</span></button>
       </div>
     </div>
   </header>
@@ -79,18 +54,7 @@
         </div>
 
         <div class="hero-side">
-          <div class="hero-mini pro" onclick="openProductBySlug('tai-khoan-google-gemini-pro-chinh-chu-12-thang')">
-            <div>
-              <div style="font-size:12px;opacity:.85;font-weight:700">GÓI NỔI BẬT · ORDER</div>
-              <div style="font-size:19px;font-weight:800;margin:2px 0">Gemini Pro + Veo 3</div>
-              <div style="font-size:13px;opacity:.9">Chính chủ 12 tháng · BH24H</div>
-            </div>
-            <div style="text-align:right">
-              <div class="num" style="font-size:21px;font-weight:800">372.000₫</div>
-              <div class="num" style="font-size:12px;opacity:.75;text-decoration:line-through">450.000₫</div>
-            </div>
-          </div>
-
+          <button class="hero-banner" onclick="openProductBySlug('tai-khoan-google-gemini-pro-chinh-chu-12-thang')"><img class="pimg" src="./gemini-pro.jpg" width="738" height="414" alt="Google AI Pro (Gemini): Gemini Pro, Veo, NotebookLM, 5TB Cloud" /><span><strong>Gemini Pro 12 tháng</strong><span class="num">372.000₫ <s>450.000₫</s></span></span></button>
         </div>
       </div>
     </section>
@@ -190,11 +154,12 @@
 
   <a class="float-support" href="https://zalo.me/0865890208" target="_blank" rel="noopener">💬 Chat Zalo</a>
 
-  <nav class="mobile-bar">
-    <button onclick="scrollToSection('top')"><span>🏠</span><span>Trang chủ</span></button>
-    <button onclick="scrollToSection('products')"><span>✨</span><span>Sản phẩm</span></button>
-    <button onclick="openLookupModal()"><span>🔎</span><span>Đơn hàng</span></button>
-    <button onclick="openCartModal()"><span>🛒</span><span>Giỏ hàng</span></button>
+  <nav class="mobile-bar" aria-label="Menu di động">
+    <button onclick="scrollToSection('top')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Trang chủ</span></button>
+    <button onclick="scrollToSection('products')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span>Sản phẩm</span></button>
+    <button onclick="openLookupModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span>Đơn hàng</span></button>
+    <button onclick="openCartModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span>Giỏ hàng</span></button>
+    <button onclick="openAccountModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-8 16-8 16 0"/></svg><span>Tài khoản</span></button>
   </nav>
 
   <!-- Product Detail & Order Modal -->
