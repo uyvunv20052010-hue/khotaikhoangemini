@@ -102,11 +102,11 @@
   function renderProducts() {
     const grid = document.getElementById("productGrid");
     const list = products.filter((p) => {
+      if (p.slug.includes("plus")) return false;
       const hay = `${p.name} ${p.short_name} ${p.slug} ${p.summary || ""}`.toLowerCase();
       const matchFilter =
         currentFilter === "all" ||
-        (currentFilter === "pro" && hay.includes("pro")) ||
-        (currentFilter === "plus" && hay.includes("plus"));
+        (currentFilter === "pro" && hay.includes("pro"));
       const matchSearch = !currentSearch || hay.includes(currentSearch.toLowerCase());
       return matchFilter && matchSearch;
     });
@@ -118,16 +118,15 @@
 
     grid.innerHTML = list
       .map((p) => {
-        const isPro = p.slug.includes("pro");
         const disc = calcDiscount(p);
         return `
         <article class="order-card" onclick="openProductById('${p.id}')">
-          <div class="order-thumb ${isPro ? "theme-pro" : "theme-plus"}">
+          <div class="order-thumb theme-pro">
             ${disc ? `<span class="discount-badge">${esc(disc)}</span>` : ""}
-            <div class="thumb-header">${isPro ? "Google Gemini + VEO 3" : "Google Gemini Plus"}</div>
+            <div class="thumb-header">Google Gemini + VEO 3</div>
             <div class="thumb-chips">
-              <span class="thumb-chip">✦ Gemini ${isPro ? "Pro" : "Plus"}</span>
-              <span class="thumb-chip">${isPro ? "VEO 3" : "Chính chủ"}</span>
+              <span class="thumb-chip">✦ Gemini Pro</span>
+              <span class="thumb-chip">VEO 3</span>
               <span class="thumb-chip">12 Tháng</span>
             </div>
             <div style="text-align:center;font-size:11px;opacity:.72">${esc(p.warranty_label)}</div>
@@ -203,15 +202,14 @@
     const features = Array.isArray(p.features) ? p.features : [];
     const notes = Array.isArray(p.notes) ? p.notes : [];
     const faq = Array.isArray(p.faq) ? p.faq : [];
-    const isPro = p.slug.includes("pro");
     const prefillEmail = currentSession?.user?.email || "";
 
     document.getElementById("pmBody").innerHTML = `
       <div class="detail-grid">
         <div>
-          <div class="order-thumb ${isPro ? "theme-pro" : "theme-plus"}" style="margin-bottom:14px">
+          <div class="order-thumb theme-pro" style="margin-bottom:14px">
             <span class="discount-badge">${esc(calcDiscount(p))}</span>
-            <div class="thumb-header">${isPro ? "Google Gemini + VEO 3" : "Google Gemini Plus"}</div>
+            <div class="thumb-header">Google Gemini + VEO 3</div>
             <div class="thumb-chips">
               <span class="thumb-chip">✦ ${esc(p.account_type)}</span>
               <span class="thumb-chip">🛒 Order</span>
@@ -256,28 +254,15 @@
               <span class="order-price-orig num">${vnd(p.original_price)}</span>
             </div>
 
-            <div class="field">
-              <label>Hình thức nhận gói</label>
-              <div class="mode-toggle">
-                <button type="button" class="mode-btn active" id="modeUpgrade" onclick="setUpgradeMode('upgrade_existing')">Nâng cấp chính chủ</button>
-                <button type="button" class="mode-btn" id="modeNew" onclick="setUpgradeMode('new_account')">Shop cấp TK mới</button>
-              </div>
-            </div>
-
             <div class="field" id="upgradeEmailField">
-              <label>Email Google cần nâng cấp *</label>
+              <label>Email Google cần nâng cấp * <small style="font-weight:400">(dùng để tra cứu đơn)</small></label>
               <input class="input" id="ordUpgradeEmail" type="email" value="${esc(prefillEmail)}" placeholder="emailgoogle@gmail.com (KHÔNG cần mật khẩu)" required />
-            </div>
-
-            <div class="field">
-              <label>Email nhận thông tin &amp; tra cứu đơn *</label>
-              <input class="input" id="ordEmail" type="email" value="${esc(prefillEmail)}" placeholder="you@gmail.com" required />
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
               <div class="field">
                 <label>Họ tên</label>
-                <input class="input" id="ordName" placeholder="Nguyễn Văn A" />
+                <input class="input" id="ordName" value="${esc(currentSession?.user?.user_metadata?.full_name || "")}" placeholder="Nguyễn Văn A" />
               </div>
               <div class="field">
                 <label>Zalo / SĐT</label>
@@ -316,10 +301,7 @@
             <button class="btn btn-outline" style="width:100%;margin-top:8px" type="button" onclick="addToCart()">
               + Thêm vào giỏ hàng
             </button>
-            <div style="font-size:12px;color:#64748b;text-align:center;margin-top:10px">
-              ✓ Không cần tạo tài khoản · ✓ Bảo hành BH24H · ✓ QR TPBank
-            </div>
-          </form>
+            </form>
         </div>
       </div>
 
@@ -356,16 +338,6 @@
 
     updateOrderSummary();
   }
-
-  window.setUpgradeMode = (mode) => {
-    activeUpgradeMode = mode;
-    document.getElementById("modeUpgrade").classList.toggle("active", mode === "upgrade_existing");
-    document.getElementById("modeNew").classList.toggle("active", mode === "new_account");
-    const field = document.getElementById("upgradeEmailField");
-    const input = document.getElementById("ordUpgradeEmail");
-    field.classList.toggle("hidden", mode === "new_account");
-    input.required = mode === "upgrade_existing";
-  };
 
   window.changeQty = (delta) => {
     activeQty = Math.max(1, Math.min(50, activeQty + delta));
@@ -417,7 +389,7 @@
         product_id: activeProduct.id,
         quantity: activeQty,
         customer_name: document.getElementById("ordName").value.trim(),
-        customer_email: document.getElementById("ordEmail").value.trim(),
+        customer_email: document.getElementById("ordUpgradeEmail").value.trim(),
         customer_phone: document.getElementById("ordPhone").value.trim(),
         upgrade_mode: activeUpgradeMode,
         upgrade_email: document.getElementById("ordUpgradeEmail")?.value.trim() || "",
@@ -463,7 +435,7 @@
         </div>
 
         <div class="info-box" style="margin-top:12px;text-align:left">
-          Sau khi chuyển khoản, Admin sẽ xác nhận và nâng cấp đơn Order của bạn trong 5–30 phút (08:00–22:00). Lưu lại mã đơn <strong>${esc(order.order_code)}</strong> để tra cứu.
+          Sau khi chuyển khoản, Admin sẽ xác nhận và nâng cấp đơn Order của bạn trong 5–30 phút (07:00–23:00). Lưu lại mã đơn <strong>${esc(order.order_code)}</strong> để tra cứu.
         </div>
       </div>
     `;
@@ -614,7 +586,11 @@
         <button type="button" class="mode-btn" id="authRegTab" onclick="setAuthTab('register')">Đăng ký</button>
       </div>
       <form onsubmit="handleCustomerAuth(event)" data-mode="login" id="custAuthForm">
-        <div class="field"><label>Email</label><input class="input" id="authEmail" type="email" required /></div>
+        <div class="field hidden" data-reg><label>Họ và tên</label><input class="input" id="authName" autocomplete="name" />
+          <div style="font-size:11.5px;color:#b45309;margin-top:4px">Lưu ý: Họ và tên cần trùng với tên chủ tài khoản ngân hàng mới có thể nạp, rút.</div></div>
+        <div class="field hidden" data-reg><label>Tên tài khoản</label><input class="input" id="authUser" autocomplete="username" pattern="[A-Za-z0-9_.]{3,30}" title="3-30 ký tự: chữ không dấu, số, _ hoặc ." /></div>
+        <div class="field hidden" data-reg><label>Email</label><input class="input" id="authEmail" type="email" autocomplete="email" /></div>
+        <div class="field" data-login><label>Tên tài khoản hoặc email</label><input class="input" id="authIdent" autocomplete="username" required /></div>
         <div class="field"><label>Mật khẩu</label><input class="input" id="authPass" type="password" minlength="6" required /></div>
         <button class="btn btn-primary" style="width:100%" id="authSubmitBtn" type="submit">Đăng nhập</button>
       </form>
@@ -627,35 +603,46 @@
     document.getElementById("custAuthForm").dataset.mode = mode;
     document.getElementById("authLoginTab").classList.toggle("active", mode === "login");
     document.getElementById("authRegTab").classList.toggle("active", mode === "register");
+    document.querySelectorAll("#custAuthForm [data-reg], #custAuthForm [data-login]").forEach((box) => {
+      const show = box.hasAttribute("data-reg") === (mode === "register");
+      box.classList.toggle("hidden", !show);
+      box.querySelector("input").required = show;
+    });
     document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Đăng nhập" : "Tạo tài khoản";
   };
+
+  async function authApi(body) {
+    const r = await fetch(cfg.AUTH_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: cfg.SUPABASE_PUBLISHABLE_KEY },
+      body: JSON.stringify(body),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "Có lỗi xảy ra.");
+    return data;
+  }
 
   window.handleCustomerAuth = async (e) => {
     e.preventDefault();
     const mode = e.target.dataset.mode;
-    const email = document.getElementById("authEmail").value.trim();
+    const val = (id) => document.getElementById(id).value.trim();
     const password = document.getElementById("authPass").value;
     const msg = document.getElementById("authMsg");
     msg.textContent = "";
     try {
-      if (mode === "login") {
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      const res = await authApi(mode === "login"
+        ? { action: "login", identifier: val("authIdent"), password }
+        : { action: "register", full_name: val("authName"), username: val("authUser"), email: val("authEmail"), password });
+      if (res.session) {
+        const { data, error } = await sb.auth.setSession(res.session);
         if (error) throw error;
         currentSession = data.session;
         updateAccountBtn();
         toast("Đăng nhập thành công");
         window.openAccountModal();
       } else {
-        const { data, error } = await sb.auth.signUp({ email, password });
-        if (error) throw error;
-        if (data.session) {
-          currentSession = data.session;
-          updateAccountBtn();
-          window.openAccountModal();
-        } else {
-          msg.style.color = "#059669";
-          msg.textContent = "Đã tạo tài khoản! Vui lòng kiểm tra email để xác nhận.";
-        }
+        msg.style.color = "#059669";
+        msg.textContent = "Đã tạo tài khoản! Vui lòng kiểm tra email để xác nhận.";
       }
     } catch (err) {
       msg.style.color = "#dc2626";
@@ -673,7 +660,7 @@
 
   function updateAccountBtn() {
     const btn = document.getElementById("accountBtn");
-    btn.textContent = currentSession?.user ? `👤 ${currentSession.user.email.split("@")[0]}` : "👤 Đăng nhập";
+    btn.textContent = currentSession?.user ? `👤 ${currentSession.user.user_metadata?.username || currentSession.user.email.split("@")[0]}` : "👤 Đăng nhập";
   }
 
   async function init() {

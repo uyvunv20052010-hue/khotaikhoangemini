@@ -198,7 +198,7 @@
                   <td><strong>${esc(o.order_code)}</strong></td>
                   <td>
                     <div>${esc(o.customer_name || "Khách")} · ${esc(o.customer_email)}</div>
-                    ${o.upgrade_email ? `<div style="font-size:12px;color:#1e5eff">Nâng cấp: ${esc(o.upgrade_email)}</div>` : `<div style="font-size:12px;color:#64748b">Cấp TK mới</div>`}
+                    ${o.upgrade_email ? `<div style="font-size:12px;color:#1e5eff">Nâng cấp: ${esc(o.upgrade_email)}</div>` : `<div style="font-size:12px;color:#64748b">—</div>`}
                   </td>
                   <td>${esc(o.product_name)} <span style="color:#64748b">×${o.quantity}</span></td>
                   <td class="num"><strong>${vnd(o.total_amount)}</strong></td>
